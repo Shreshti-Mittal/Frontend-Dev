@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Feedback Form</title>
+  </head>
+  <body>
+    <h1>Feedback</h1>
+
+    <form method="post" action="#">
+      <div>
+        <label for="feedback">Your feedback</label><br />
+        <textarea id="feedback" name="feedback" rows="6" cols="60" placeholder="Write your feedback here..."></textarea>
+      </div>
+
+      <fieldset>
+        <legend>How would you rate your experience?</legend>
+        <div>
+          <input type="radio" id="rating-good" name="rating" value="Good" />
+          <label for="rating-good">Good</label>
+        </div>
+        <div>
+          <input type="radio" id="rating-average" name="rating" value="Average" />
+          <label for="rating-average">Average</label>
+        </div>
+        <div>
+          <input type="radio" id="rating-poor" name="rating" value="Poor" />
+          <label for="rating-poor">Poor</label>
+        </div>
+      </fieldset>
+
+      <div>
+        <button type="submit">Submit Feedback</button>
+      </div>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>URI Encoding Example</title>
+  </head>
+  <body>
+    <h1>URI Encoding Demo</h1>
+
+    <p>Raw URL with special characters (problematic):</p>
+    <p><code>https://example.com/search?query=HTML &amp; CSS</code></p>
+
+    <p>Correct encoded URL (spaces -> <code>%20</code>, ampersand in value -> <code>%26</code>):</p>
+    <p>
+      <a href="https://example.com/search?query=HTML%20%26%20CSS">https://example.com/search?query=HTML%20%26%20CSS</a>
+    </p>
+
+    <p>Tip: When building query strings, encode the individual parameter values (for example using <code>encodeURIComponent</code> in JavaScript) so special characters are represented safely in URLs.</p>
+  </body>
+</html>

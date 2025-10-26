@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Form Security Example</title>
+  </head>
+  <body>
+    <h1>Secure Form Example</h1>
+
+    <form method="post" action="#" autocomplete="off">
+      <div>
+        <label for="fullname">Full Name</label><br />
+        <input type="text" id="fullname" name="fullname" placeholder="Jane Doe" required />
+      </div>
+
+      <div>
+        <label for="email">Email</label><br />
+        <input type="email" id="email" name="email" placeholder="you@example.com" required />
+      </div>
+
+      <div>
+        <label for="password">Password</label><br />
+        <input type="password" id="password" name="password" placeholder="Choose a password" required />
+      </div>
+
+      <div>
+        <button type="submit">Register</button>
+      </div>
+    </form>
+
+    <p>
+      Note: Turning off autocomplete can improve security by preventing the browser from automatically
+      filling or storing sensitive fields (like passwords or personal data), which reduces the risk
+      of exposure on shared devices. However, autocomplete is only one layer — use HTTPS, server-side
+      validation, secure storage (hashed passwords), and other best practices to protect user data.
+    </p>
+  </body>
+</html>

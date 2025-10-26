@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Login form</title>
+  </head>  
+  <body>
+    <h1>Login Form</h1>
+    <form>
+        <form action="/login" method="post">    
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required><br><br>
+        <label for="password">password</label>
+        <input type="password" id="password" name="password" required><br><br>
+        <input type="hidden" name="csrf_token" value="shreshti19">
+        <input type="submit" value="Login">
+    </form>
+  </body>
+</html>
+csrf_token:It is a security measure used to protect web forms from Cross-Site Request Forgery (CSRF) attacks.

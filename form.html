@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Form with iframe target</title>
+  </head>
+  <body>
+    <h1>Submit the form</h1>
+
+    <!-- The form submits to result.html and the response loads inside the iframe named "resultFrame" -->
+    <form method="get" action="result.html" target="resultFrame">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" placeholder="Your name" />
+      <button type="submit">Submit</button>
+    </form>
+
+    <h2>Result (loaded into the iframe below)</h2>
+    <iframe name="resultFrame" src="about:blank" width="100%" height="120" title="result"></iframe>
+  </body>
+</html>

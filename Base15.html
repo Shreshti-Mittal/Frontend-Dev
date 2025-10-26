@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Payment Form</title>
+  </head>
+  <body>
+    <h1>Payment</h1>
+
+    <form method="post" action="#">
+      <div>
+        <label for="cardName">Cardholder Name</label><br />
+        <input type="text" id="cardName" name="cardName" placeholder="Jane Doe" required />
+      </div>
+
+      <div>
+        <label for="cardNumber">Card Number</label><br />
+        <input
+          type="text"
+          id="cardNumber"
+          name="cardNumber"
+          placeholder="1234 5678 9012 3456"
+          inputmode="numeric"
+          pattern="[0-9\s]{13,19}"
+          maxlength="19"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="expiry">Expiry Date</label><br />
+        <input type="month" id="expiry" name="expiry" required />
+      </div>
+
+      <div>
+        <label for="cvv">CVV</label><br />
+        <input
+          type="password"
+          id="cvv"
+          name="cvv"
+          placeholder="123"
+          inputmode="numeric"
+          pattern="\d{3,4}"
+          maxlength="4"
+          required
+        />
+      </div>
+
+      <div>
+        <button type="submit">Pay Now</button>
+      </div>
+    </form>
+
+    <p>Note: This is a static demo page — do not use it to submit real card data.</p>
+  </body>
+</html>
