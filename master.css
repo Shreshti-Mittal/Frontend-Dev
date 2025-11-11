@@ -1,0 +1,186 @@
+/* master.css
+   Complete webpage demonstrating Box Model and Positioning
+   - Sticky header, hero with absolute-centered content, about two-column grid,
+     services row using flexbox, contact form, and fixed contact button.
+   - Uses margin, padding, border, outline, relative/absolute/fixed positioning,
+     flexbox/grid, rgba colors, and gradients.
+   - Includes comments explaining important choices.
+*/
+
+:root{
+  --accent: #0b3d91;
+  --accent-2: #07407a;
+  --muted: #2d3a4a;
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --max-width: 1100px;
+}
+
+*{ box-sizing: border-box; }
+html, body{ height: 100%; }
+body{
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  color: var(--muted);
+  background: linear-gradient(180deg, rgba(11,61,145,0.03), rgba(255,255,255,0)); /* subtle gradient */
+  -webkit-font-smoothing:antialiased;
+}
+
+.container{
+  width: 92%;
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Header: sticky at top using position: sticky */
+.site-header{
+  background: rgba(11,61,145,0.95); /* rgba color */
+  color: #fff;
+  position: sticky; /* sticks to top when scrolling */
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 14px rgba(11,61,145,0.12);
+}
+.header-inner{ display:flex; align-items:center; justify-content:space-between; padding: 0.75rem 0; }
+.brand h1{ margin: 0; font-size: 1.125rem; }
+.main-nav ul{ list-style:none; margin:0; padding:0; display:flex; gap:1rem; }
+.main-nav a{ color: #fff; text-decoration:none; padding: 0.3rem 0.6rem; border-radius:6px; }
+.main-nav a:hover, .main-nav a:focus{ background: rgba(255,255,255,0.08); outline: 2px solid rgba(255,255,255,0.06); }
+
+/* HERO
+   - Uses a background image (inline SVG for self-containment) and an overlay
+   - Parent is positioned relative so the child can be absolutely centered
+*/
+.hero{
+  position: relative; /* establishes containing block for absolute child */
+  min-height: 68vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900'><rect width='100%25' height='100%25' fill='%230b3d91'/><g opacity='0.15'><rect width='100%25' height='100%25' fill='white'/></g></svg>");
+  background-size: cover;
+  background-position: center center;
+  color: #fff;
+}
+
+/* Overlay uses rgba() to demonstrate transparency and gradient */
+.hero-overlay{
+  position: absolute; inset: 0; /* top:0; right:0; bottom:0; left:0 */
+  background: linear-gradient(180deg, rgba(11,61,145,0.5), rgba(11,61,145,0.25));
+  pointer-events: none; /* allow clicks through to buttons if needed */
+}
+
+/* hero-content is absolutely centered within the relative .hero using absolute positioning */
+.hero-content{
+  position: absolute; /* demonstrates absolute positioning */
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%); /* true centering */
+  text-align: center;
+  z-index: 2;
+  padding: 1.25rem;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.06); /* subtle translucent backdrop */
+  backdrop-filter: blur(4px);
+}
+.hero h2{ margin: 0 0 0.5rem 0; font-size: 2rem; }
+.lead{ margin: 0 0 1rem 0; opacity: 0.95; }
+.btn{ background: var(--accent); color: #fff; padding: 0.6rem 1rem; border-radius:8px; text-decoration:none; font-weight:700; display:inline-block; }
+.btn:hover{ background: var(--accent-2); }
+
+/* ABOUT: two columns using CSS Grid. Demonstrates margins, padding, border */
+.about{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 3rem 0; /* padding around section */
+  background: rgba(255,255,255,0.9);
+  border: 1px solid rgba(11,61,145,0.04);
+  margin-top: 1rem; /* margin separates it from hero */
+  border-radius: 8px;
+}
+.about-text p{ margin-bottom: 1rem; }
+.about-image img{ width: 100%; display:block; border: 6px solid rgba(11,61,145,0.06); border-radius: 8px; }
+
+/* SERVICES: three boxes in a row using flexbox. Boxes have border, shadows */
+.services{ padding: 2.5rem 0; }
+.services-row{
+  display: flex; /* flex for row alignment */
+  gap: 1rem;
+  align-items: stretch;
+}
+.service{
+  background: var(--card);
+  padding: 1.25rem;
+  border-radius: 10px;
+  border: 1px solid rgba(11,61,145,0.06); /* border used as Box Model example */
+  box-shadow: 0 10px 30px rgba(10,20,30,0.06);
+  flex: 1 1 0; /* equal widths and flex growth */
+}
+.service h4{ margin-top: 0; }
+.service.featured{ border: 2px solid rgba(255,183,59,0.9); background: linear-gradient(180deg, rgba(255,250,240,0.6), rgba(255,255,255,0.6)); }
+
+/* CONTACT: simple form with margin/padding and outline on focus */
+.contact{ padding: 2rem 0; background: rgba(255,255,255,0.95); border-radius: 8px; margin-bottom: 2rem; }
+.contact-form .form-row{ margin-bottom: 1rem; }
+.contact-form label{ display:block; margin-bottom: 0.35rem; font-weight:600; }
+.contact-form input, .contact-form textarea{
+  width: 100%; padding: 0.6rem; border-radius: 8px; border: 1px solid rgba(10,20,30,0.08); box-shadow: 0 6px 18px rgba(10,20,30,0.04);
+}
+/* outline property used on focus for accessibility */
+.contact-form input:focus, .contact-form textarea:focus{ outline: 3px solid rgba(11,61,145,0.12); outline-offset: 3px; border-color: rgba(11,61,145,0.4); }
+
+/* Fixed positioned contact helper demonstrates fixed positioning */
+.contact-fixed{
+  position: fixed; /* fixed to viewport */
+  right: 16px;
+  bottom: 16px;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.6rem 0.9rem;
+  border-radius: 50px; /* pill */
+  box-shadow: 0 8px 24px rgba(11,61,145,0.2);
+  text-decoration: none;
+  font-weight: 700;
+  z-index: 1100;
+}
+
+/* Footer */
+.site-footer{ padding: 1rem 0; text-align:center; color: rgba(11,17,26,0.6); }
+
+/* Demonstrating relative positioning: place an accent badge inside services using relative/absolute */
+.services{ position: relative; }
+.services::after{
+  /* small decorative element positioned absolutely relative to .services */
+  content: 'Featured';
+  position: absolute;
+  top: -12px;
+  left: 16px;
+  background: rgba(255,183,59,0.95);
+  color: #000;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(10,20,30,0.06);
+}
+
+/* Responsive rules */
+@media (max-width: 900px){
+  .about{ grid-template-columns: 1fr; }
+  .services-row{ flex-direction: column; }
+}
+
+@media (max-width: 560px){
+  .hero h2{ font-size: 1.4rem; }
+  .hero{ min-height: 48vh; }
+  .header-inner{ padding: 0.5rem 0; }
+}
+
+/* Visual alignment notes (comments):
+   - margin separates sections vertically; padding creates internal spacing inside cards/sections.
+   - border demonstrates element boundaries; box-shadow adds depth while outline on focus improves keyboard UX.
+   - position: sticky (header), position: absolute (hero content centering), position: fixed (contact helper)
+     and position: relative (services container for absolute badge) are all used to satisfy the requirement.
+*/

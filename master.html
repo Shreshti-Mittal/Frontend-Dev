@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Master Layout — Box Model & Positioning</title>
+  <link rel="stylesheet" href="master.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner container">
+      <div class="brand">
+        <h1>Studio Blue</h1>
+      </div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero with large background image; uses relative parent and absolute child for centering -->
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content container">
+      <h2>Design with Intention</h2>
+      <p class="lead">A demonstration of the CSS Box Model, positioning, and responsive layout techniques.</p>
+      <a href="#services" class="btn">Explore Services</a>
+    </div>
+  </section>
+
+  <!-- About: two columns (text + image) using CSS Grid -->
+  <section id="about" class="about container">
+    <div class="about-text">
+      <h3>About Studio Blue</h3>
+      <p>We craft accessible, performant interfaces using semantic HTML and clean CSS. Our process emphasizes clear structure, visual balance, and maintainable styles.</p>
+      <p>Margins, padding, borders, and outlines are used deliberately to create rhythm and hierarchy across the page. We use relative/absolute/fixed positioning where it improves layout and usability.</p>
+    </div>
+    <div class="about-image">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'><rect width='100%25' height='100%25' fill='%23e6f2ff'/><text x='50%25' y='50%25' font-family='Arial' font-size='36' fill='%230b3d91' text-anchor='middle' dominant-baseline='middle'>About Image</text></svg>" alt="Studio workspace">
+    </div>
+  </section>
+
+  <!-- Services: three boxes in a row using flexbox -->
+  <section id="services" class="services container">
+    <h3>Our Services</h3>
+    <div class="services-row">
+      <article class="service">
+        <h4>Design</h4>
+        <p>UI & UX design, prototyping, and visual systems that scale.</p>
+      </article>
+
+      <article class="service featured">
+        <h4>Development</h4>
+        <p>Semantic HTML, robust CSS, and performant front-end engineering.</p>
+      </article>
+
+      <article class="service">
+        <h4>Optimization</h4>
+        <p>Performance tuning, accessibility audits, and responsive enhancements.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Contact: simple semantic form -->
+  <section id="contact" class="contact container">
+    <h3>Contact Us</h3>
+    <form class="contact-form" action="#" method="post" novalidate>
+      <div class="form-row">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required>
+      </div>
+      <div class="form-row">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+      </div>
+      <div class="form-row">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" required></textarea>
+      </div>
+      <div class="form-row actions">
+        <button class="btn" type="submit">Send Message</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Fixed positioned contact helper (demonstrates fixed positioning) -->
+  <a href="#contact" class="contact-fixed" aria-label="Contact">Contact</a>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2025 Studio Blue — All rights reserved</p>
+    </div>
+  </footer>
+</body>
+</html>

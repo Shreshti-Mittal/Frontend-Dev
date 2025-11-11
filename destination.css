@@ -1,0 +1,139 @@
+/* destination.css
+   Multi-section informational page styles.
+   - Demonstrates full-width backgrounds (colors/images)
+   - Uses linear and radial gradients
+   - Two sections use background-attachment: fixed for a parallax-like effect
+   - Uses a variety of units: px, em, rem, %, vh
+*/
+
+:root{
+  --brand-dark: #053a5b;
+  --brand-light: #e6f7ff;
+  --accent: #ff7a59;
+  --muted: #0f1720;
+}
+
+/* Base reset and layout -------------------------------------------------*/
+*{ box-sizing: border-box; }
+html, body { height: 100%; }
+body{
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: 16px; /* 1rem = 16px */
+  background: #fff;
+}
+
+.container{
+  width: 92%;     /* percent for responsive width */
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 0; /* rem unit */
+}
+
+/* Header & nav ---------------------------------------------------------*/
+.site-header{
+  background: var(--brand-dark);
+  color: #fff;
+  padding: 0.75rem 0; /* rem */
+  position: sticky;   /* keeps nav visible at top; not JS */
+  top: 0;
+  z-index: 50;
+  border-bottom: 4px solid rgba(255,255,255,0.06);
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.site-title{ margin: 0; font-size: 1.25rem; font-weight: 700; }
+.main-nav ul{ list-style:none; margin:0; padding:0; display:flex; gap:1rem; }
+.main-nav a{ color: #fff; text-decoration:none; padding:0.25rem 0.5rem; border-radius:6px; }
+.main-nav a:hover, .main-nav a:focus{ background: rgba(255,255,255,0.06); }
+
+/* Section base ---------------------------------------------------------*/
+.section{
+  min-height: 55vh; /* vertical space using viewport height */
+  display: flex;
+  align-items: center;
+  color: #111;
+  border-top: 8px solid rgba(0,0,0,0.03); /* subtle borders separating sections */
+  margin: 0; /* sections are full-width by default */
+}
+.section .container{ padding-top: 3rem; padding-bottom: 3rem; }
+
+.section h2, .section h3{ margin-top: 0  ; }
+
+/* Hero: full-width background image (simulated with data-URI SVG) and fixed attachment */
+.hero{
+  /* background-image uses an inline SVG (data URI) for a self-contained image */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900'><defs><linearGradient id='g' x1='0' x2='0' y1='0' y2='1'><stop offset='0' stop-color='%23aee1ff'/><stop offset='1' stop-color='%23ffffff'/></linearGradient></defs><rect width='100%25' height='100%25' fill='%23053a5b'/><g opacity='0.08'><rect x='0' y='0' width='1600' height='900' fill='url(%23g)'/></g><circle cx='220' cy='300' r='140' fill='%23ffd6b9' opacity='0.6'/><g fill='%23ffffff' opacity='0.12'><rect x='0' y='680' width='1600' height='220'/></g></svg>");
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed; /* parallax-like effect on supporting browsers */
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+.hero .lead{ font-size: 1.125rem; font-weight: 400; margin-top: 0.5rem; }
+
+/* History: linear gradient background */
+.history{
+  background: linear-gradient(135deg, rgba(255,122,89,0.06) 0%, rgba(6,58,91,0.02) 100%);
+}
+.history h3{ font-size: 1.5rem; font-weight: 700; }
+.history p{ font-size: 1rem; }
+
+/* Attractions: full-color with fixed background and border + spacing */
+.attractions{
+  /* use a textured data-URI SVG as background for demonstration */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 1200 800'><rect width='100%25' height='100%25' fill='%23f7fbff'/><g fill='%23ff7a59' opacity='0.06'><circle cx='100' cy='100' r='220'/></g></svg>");
+  background-color: var(--brand-light);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* second fixed background */
+  border-left: 6px solid rgba(255,122,89,0.12); /* border to define the section edge */
+}
+.attractions h3{ font-size: 1.25rem; font-weight: 800; }
+.attractions ul{ margin: 0; padding-left: 1rem; }
+.attractions li{ margin-bottom: 0.5rem; }
+
+/* Gallery: radial gradient and also fixed for subtle effect */
+.gallery{
+  background-image: radial-gradient(circle at 20% 20%, rgba(255,122,89,0.12), rgba(5,58,91,0.04) 40%, rgba(255,255,255,0.0) 60%);
+  background-color: #fff;
+  background-attachment: fixed; /* shows radial gradient pinned to viewport */
+  border-top: 1px dashed rgba(5,58,91,0.06);
+}
+.gallery h3{ font-size: 1.375rem; font-weight: 700; }
+
+/* Contact section: solid color with padding and a clear border */
+.contact{
+  background: #f2f6f8;
+  border-top: 6px solid rgba(5,58,91,0.04);
+}
+.contact a{ color: var(--accent); }
+
+/* Footer ---------------------------------------------------------------*/
+.site-footer{
+  background: var(--brand-dark);
+  color: #fff;
+  padding: 1rem 0; /* rem */
+  text-align:center;
+  font-size: 0.95rem; /* rem/px mix */
+}
+
+/* Spacing, responsive tweaks -------------------------------------------*/
+@media (max-width: 800px){
+  .container{ width: 96%; }
+  .section{ min-height: 45vh; }
+  .main-nav ul{ gap: 0.5rem; flex-wrap:wrap; }
+}
+
+/* Notes about background-attachment: fixed
+   - On some mobile browsers background-attachment: fixed is treated as scroll.
+   - The property is included here because the requirement asks for demonstration.
+   - We use background-size: cover and background-position:center to keep visual balance.
+*/

@@ -1,0 +1,130 @@
+
+:root{
+  --topbar-h: 64px;         
+  --sidebar-w: 240px;       
+  --card-bg: #fff;
+  --accent: #0b3d91;
+  --muted: #334155;
+}
+
+*{ box-sizing: border-box; }
+html, body{ height: 100%; }
+body{
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 16px; 
+
+.container{
+  width: 92%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/
+.topbar{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--topbar-h);
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(11,61,145,0.12);
+}
+
+.topbar-inner{ display:flex; align-items:center; justify-content:space-between; height:100%; }
+.brand{ margin: 0; padding-left: 0.5rem; font-size: 1.125rem; }
+.top-actions a{ color: #fff; text-decoration:none; }
+
+
+.sidebar{
+  position: fixed;
+  top: var(--topbar-h);
+  left: 0;
+  width: var(--sidebar-w);
+  height: calc(100vh - var(--topbar-h)); /* full height minus header */
+  background: #ffffff;
+  border-right: 1px solid rgba(48,64,84,0.06);
+  padding-top: 1rem;
+  z-index: 900;
+}
+
+.sidebar nav ul{ list-style: none; padding: 0; margin: 0; }
+.sidebar nav li{ margin: 0.25rem 0; }
+.sidebar nav a{
+  display: block;
+  padding: 0.6rem 1rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+}
+.sidebar nav a:hover, .sidebar nav a:focus{ background: rgba(11,61,145,0.04); }
+
+/* Main area: offset to the right by the sidebar width and below the header */
+.main-content{
+  margin-top: var(--topbar-h); /* make room for fixed header */
+  margin-left: var(--sidebar-w); /* make room for fixed sidebar */
+  padding: 1.5rem 1rem;
+  min-height: calc(100vh - var(--topbar-h));
+}
+
+/* Content grid: use flexbox to place boxes evenly and allow them to stretch */
+.content-grid{
+  display: flex;
+  gap: 1.25rem; /* space between boxes */
+  align-items: stretch;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.content-box{
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 1.25rem;
+  box-shadow: 0 10px 30px rgba(15,20,30,0.06);
+  flex: 1 1 48%; /* two boxes side-by-side taking equal space */
+  min-width: 280px; /* ensures wrapping on narrow screens */
+  display: flex;
+  flex-direction: column;
+}
+
+.content-box h2{ margin-top: 0; margin-bottom: 0.5rem; }
+.content-box p{ margin: 0; color: rgba(51,65,85,0.86); }
+
+/* Footer sits below everything (not fixed) */
+.site-footer{ padding: 1rem 0; text-align:center; color: #7b8794; }
+
+/* Responsive: on small screens, stack sidebar above content and make header and sidebar static */
+@media (max-width: 800px){
+  :root{ --sidebar-w: 100%; }
+  .topbar{ position: sticky; } /* allow header to scroll with content but remain visible at top */
+  .sidebar{
+    position: static; /* sidebar becomes part of flow */
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid rgba(48,64,84,0.06);
+    padding: 0.5rem 0;
+  }
+  .main-content{
+    margin-left: 0;
+    margin-top: 0; /* header no longer fixed space above */
+    padding-top: 1rem;
+  }
+  .content-box{ flex: 1 1 100%; } /* full width boxes stacked */
+}
+
+/* Accessibility & small polish */
+.sidebar nav a:focus{ outline: 3px solid rgba(11,61,145,0.12); outline-offset: 2px; }
+
+/* Comments:
+   - Using fixed positioning for header and sidebar on larger screens simplifies keeping them visible while allowing main to scroll.
+   - On mobile, layout switches to static positions so the sidebar stacks above content (requirement).
+   - Flexbox makes content boxes evenly spaced and flexible in width.
+*/

@@ -1,0 +1,110 @@
+/* gallery.css
+   CSS-only responsive photo gallery
+   - Uses CSS Grid to layout photos in multiple columns and adapts based on screen width
+   - Each figure uses aspect-ratio to ensure consistent image box sizes
+   - Hover: image scales up (transform: scale(1.1)) and caption overlay appears with opacity
+   - Box-shadow and border-radius applied for a modern look
+   - Captions use position:absolute inside a relative figure
+*/
+
+:root{
+  --bg: #ffffff;
+  --muted: #22303f;
+  --accent: rgba(0,0,0,0.5);
+}
+
+*{ box-sizing: border-box; }
+html, body{ height: 100%; }
+body{
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.container{
+  width: 92%;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.site-header{ background: #0b3d91; color: #fff; padding: 0.75rem 0; }
+.header-inner{ display:flex; align-items:center; justify-content:space-between; }
+.site-title{ margin: 0; font-size: 1.125rem; }
+
+.section-heading{ font-size: 1.25rem; margin-bottom: 1rem; }
+
+/* Gallery grid: auto-fit with minmax allows responsive column count */
+.gallery-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+/* Each photo box */
+.photo{
+  position: relative;           /* contains the absolutely positioned caption */
+  overflow: hidden;            /* crop scaled images */
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(12,20,30,0.08);
+  background: #f2f4f6;
+  display: block;
+  aspect-ratio: 4 / 3;         /* modern way to keep consistent box aspect */
+}
+
+.photo img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;           /* ensures the image covers the box */
+  display: block;
+  transition: transform 320ms ease; /* smooth scale on hover */
+  transform-origin: center center;
+}
+
+/* Caption overlay (hidden by default) */
+.photo figcaption{
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.75rem 1rem;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 100%);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 260ms ease, transform 260ms ease;
+  font-weight: 600;
+}
+
+/* Hover state: scale image and reveal caption */
+.photo:hover img,
+.photo:focus-within img{
+  transform: scale(1.1);
+}
+.photo:hover figcaption,
+.photo:focus-within figcaption{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Keyboard accessibility: make figure focusable for keyboard users */
+.photo{ outline: none; }
+.photo:focus-within{ box-shadow: 0 12px 30px rgba(12,20,30,0.12); }
+
+/* Small screens: lower min width so more columns can fit on larger mobile */
+@media (max-width: 480px){
+  .gallery-grid{ grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.6rem; }
+  .photo{ border-radius: 8px; }
+}
+
+/* Notes:
+   - aspect-ratio provides consistent sizes; older browsers will still render images but may not honor aspect.
+   - Using transform on the img element keeps the caption overlay in place while the image scales underneath.
+*/
+
+.site-footer{ background: #07204a; color:#fff; padding: 1rem 0; text-align:center; }

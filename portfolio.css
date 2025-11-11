@@ -1,0 +1,172 @@
+
+
+:root {
+  /* Color palette (high contrast): primary blue, warm accent, light background, dark text */
+  --primary: #b32471;       /* used for header and profile accent */
+  --accent: #ffb703;        /* warm accent for links */
+  --page-bg: #f7f9fc;       /* light page background */
+  --text: #0b0f1a;          /* main text color */
+  --footer-bg: #07204a;     /* darker footer */
+}
+
+/* Reset & base ----------------------------------------------------------- */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--page-bg);
+
+  /* Layout technique: make body a column flex container so footer can sit at bottom */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* ensures footer can be pushed to the bottom */
+
+  /* set base font size with pixels and keep rems predictable */
+  font-size: 16px; /* 1rem = 16px */
+}
+
+/* Container width uses percentage and max-width for responsiveness */
+.container {
+  width: 92%;       /* percent unit */
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Header (fixed) -------------------------------------------------------- */
+.site-header {
+  position: fixed;          /* keeps header visible while scrolling */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;             /* px unit used for exact header height */
+  background: var(--primary);
+  color: #fff;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(11,61,145,0.15);
+}
+
+.header-inner {
+  /* vertically center header contents using flexbox */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.site-title {
+  margin: 0;
+  font-size: 1.125rem; /* rem unit */
+  font-weight: 600;
+  padding-left: 0.5rem;
+}
+
+.primary-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1rem;             /* space between nav items */
+}
+
+.primary-nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.95rem;    /* slightly smaller text */
+}
+
+.primary-nav a:hover,
+.primary-nav a:focus {
+  background: rgba(255, 255, 255, 0.08);
+  outline: 2px solid rgba(255,255,255,0.08);
+}
+
+/* Because the header is fixed and removed from the normal flow, ensure
+   the main content has top padding equal to header height so content is
+   not hidden beneath the header. Using px to match header height. */
+.site-main {
+  padding-top: 64px; /* same as .site-header height */
+  padding-bottom: 2rem;
+  flex: 1 0 auto; /* allows main to grow and push footer down */
+}
+
+/* Intro section --------------------------------------------------------- */
+.intro {
+  display: flex;
+  gap: 2rem;              /* gap in rem */
+  align-items: center;
+  padding: 2rem 0;
+}
+
+.profile {
+  /* Make profile column a fixed visual size using viewport height */
+  flex: 0 0 auto;
+}
+
+.profile-img {
+  /* Use vh unit so avatar scales with viewport height; border-radius for circular avatar */
+  width: 18vh;            /* vh unit */
+  height: 18vh;
+  max-width: 140px;       /* px fallback for small viewports */
+  max-height: 140px;
+  border-radius: 50%;
+  display: block;
+  border: 4px solid rgba(11,61,145,0.08);
+}
+
+.bio {
+  /* Let the bio text take the remaining horizontal space */
+  flex: 1 1 auto;
+}
+
+.bio h2 {
+  margin-top: 0;
+  font-size: 1.25em; /* em unit relative to its parent font size */
+}
+
+.bio p {
+  margin-bottom: 1rem;
+  color: rgba(11,15,26,0.9);
+}
+
+/* Footer (sticky to bottom) --------------------------------------------- */
+.site-footer {
+  background: var(--footer-bg);
+  color: #fff;
+  padding: 1rem 0;
+  flex-shrink: 0; /* prevent footer shrinking */
+}
+
+.footer-inner p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.site-footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.site-footer a:hover,
+.site-footer a:focus { text-decoration: underline; }
+
+/* Responsive tweaks ---------------------------------------------------- */
+@media (max-width: 700px) {
+  .intro { flex-direction: column; align-items: flex-start; }
+  .primary-nav ul { gap: 0.5rem; }
+  .site-title { font-size: 1rem; }
+}
+
+/* Accessibility: focus-visible outline for keyboard users */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 3px solid #ffb703;
+  outline-offset: 2px;
+}

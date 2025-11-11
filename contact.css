@@ -1,0 +1,129 @@
+/* contact.css
+   Semantic contact form styles.
+   - Centers the form vertically and horizontally using flexbox on the main area
+   - Styles inputs and textarea with padding, border-radius, subtle shadow
+   - Inputs show a colored border on :focus for clear focus indication
+   - Uses background-color and text color variables for a consistent theme
+   - Uses margins for spacing between fields (no tables)
+   Units used: rem, px, %, vh, em where appropriate.
+*/
+
+:root{
+  --bg: #f5f8fb;
+  --card: #ffffff;
+  --accent: #0b3d91;
+  --accent-strong: #07407a;
+  --input-border: rgba(11,61,145,0.12);
+  --focus-border: #ffb703; /* noticeable focus color */
+  --text: #0b1220;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body{
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px; /* 1rem = 16px */
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.container{
+  width: 92%;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.site-header{
+  background: var(--accent);
+  color: #fff;
+  padding: 0.75rem 0;
+}
+.header-inner{ display:flex; align-items:center; justify-content:center; }
+.site-title{ margin:0; font-size:1.125rem; font-weight:700; }
+
+/* Centering area: full viewport height minus header (using calc) */
+.center-area{
+  display: flex;
+  align-items: center;           /* vertical centering */
+  justify-content: center;       /* horizontal centering */
+  min-height: calc(100vh - 64px); /* 64px approximates header height */
+  padding: 1rem 0;
+}
+
+/* Form card */
+.contact-form{
+  background: var(--card);
+  padding: 1.25rem 1.5rem; /* rem units for comfortable spacing */
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(8,16,24,0.06); /* subtle shadow */
+  width: 100%;
+  max-width: 640px;
+}
+
+.contact-form h2{ margin-top: 0; margin-bottom: 0.75rem; font-size: 1.25rem; }
+
+/* Labels and inputs */
+.contact-form label{
+  display: block;
+  margin-top: 0.75rem;   /* spacing between fields */
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea{
+  width: 100%;
+  padding: 0.75rem 0.9rem;        /* padding inside controls */
+  border-radius: 8px;            /* rounded corners */
+  border: 1px solid var(--input-border);
+  box-shadow: 0 4px 12px rgba(8,16,24,0.04); /* subtle inner shadow */
+  font-size: 1rem;
+  resize: vertical;              /* allow vertical resize for textarea */
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 120ms ease;
+}
+
+/* Focus style: change border color and lift slightly */
+.contact-form input:focus,
+.contact-form textarea:focus{
+  outline: none; /* remove default outline but keep accessible focus via border */
+  border-color: var(--focus-border);
+  box-shadow: 0 10px 30px rgba(11,61,145,0.06);
+  transform: translateY(-1px);
+}
+
+/* Button styles */
+.form-actions{ margin-top: 1rem; text-align: right; }
+.btn{
+  background: var(--accent);
+  color: #fff;
+  padding: 0.6rem 1rem; /* rem */
+  border-radius: 8px;
+  text-decoration: none;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn:hover, .btn:focus{ background: var(--accent-strong); }
+
+/* Spacing tip: ensure consistent vertical rhythm using margin-bottom on form controls */
+.contact-form input, .contact-form textarea{ margin-bottom: 0.25rem; }
+
+/* Responsive tweaks for very small screens */
+@media (max-width: 480px){
+  .contact-form{ padding: 1rem; border-radius: 8px; }
+  .form-actions{ text-align: center; }
+  .btn{ width: 100%; }
+}
+
+/* Accessibility: ensure focus-visible is visible to keyboard users (browsers that support it) */
+:focus-visible{ outline: 3px solid rgba(255,183,59,0.14); outline-offset: 2px; }
+
+/* Comments: 
+   - The centering uses flexbox on .center-area so the form remains centered regardless of viewport height.
+   - Input focus uses border color change and subtle shadow for a clear interactive state without relying on default outlines only.
+   - Margins (not tables) are used to space fields; this keeps layout semantic and accessible.
+*/

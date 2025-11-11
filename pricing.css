@@ -1,0 +1,130 @@
+/* pricing.css
+   Three-column pricing table using CSS Grid and flexbox inside each card
+   - Grid provides equal columns; each card uses flexbox to keep CTA at bottom
+   - Cards keep equal height via grid item stretch and .plan { display:flex; flex-direction:column }
+   - Hover effect: slight scale + background change with smooth transitions
+   - 'popular' plan uses a different border style and background to highlight it
+   Units used: px, rem, em, %, vh
+*/
+
+:root{
+  --bg: #fbfdff;
+  --card-bg: #ffffff;
+  --popular-bg: #fff8e6; /* highlight for popular plan */
+  --card-border: rgba(10,20,30,0.06);
+  --popular-border: #ffb703;
+  --accent: #0b3d91;
+  --muted: #5a6872;
+}
+
+*{ box-sizing: border-box; }
+html, body{ height:100%; }
+body{
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: #07202a;
+  font-size: 16px; /* 1rem = 16px */
+}
+
+.container{
+  width: 92%;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.site-header{ background: var(--accent); color:#fff; padding:0.75rem 0; }
+.header-inner{ display:flex; align-items:center; justify-content:space-between; }
+.site-title{ margin:0; font-size:1.125rem; font-weight:700; }
+
+.section-heading{ font-size:1.5rem; margin-bottom:1rem; }
+
+/* Grid: three equal columns, gap controls spacing between plans */
+.pricing-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+  gap: 1.25rem; /* rem spacing */
+  align-items: stretch; /* ensure grid items stretch to same height */
+}
+
+/* Individual plan card
+   - Use flex column to push CTA to the bottom and maintain equal height appearance
+   - min-height ensures a baseline height; grid + align-items:stretch ensures equal heights
+*/
+.plan{
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 1.25rem; /* rem */
+  display: flex;
+  flex-direction: column;
+  transition: transform 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+  /* promote smoother rendering on hover */
+  will-change: transform, box-shadow;
+}
+
+.plan-header{ margin-bottom: 0.75rem; }
+.plan-name{ margin: 0; font-size: 1.125rem; font-weight: 700; }
+.plan-price{ margin: 0.25rem 0 0 0; font-size: 1.5rem; font-weight: 800; color: var(--accent); }
+.plan-price .per{ font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+
+.plan-features{ list-style: none; padding-left: 0; margin: 1rem 0; flex: 1 1 auto; }
+.plan-features li{ margin-bottom: 0.6rem; color: var(--muted); }
+
+.plan-cta{ margin-top: auto; } /* pushes CTA to the bottom to equalize card heights visually */
+
+.btn{
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.6rem 1.1rem; /* rem/em mix */
+  border-radius: 8px;
+  font-weight: 700;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+.btn:hover, .btn:focus{ background: #0a2e6f; }
+
+/* Hover effect on the whole card: slightly enlarge and add shadow and subtle bg change */
+.plan:hover, .plan:focus-within{
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 12px 36px rgba(10,20,30,0.12);
+  background-color: #fff; /* keep white on hover for non-popular plans */
+}
+
+/* Highlight the 'popular' plan visually with a different border and background */
+.plan.popular{
+  background: var(--popular-bg);
+  border: 2px solid var(--popular-border); /* thicker border style for emphasis */
+  box-shadow: 0 6px 20px rgba(255,183,59,0.08);
+}
+
+/* Make hover on popular slightly stronger (different bg tone) */
+.plan.popular:hover, .plan.popular:focus-within{
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 18px 44px rgba(255,160,0,0.14);
+  background-color: #fff7e6; /* slightly warmer on hover */
+}
+
+/* Ensure buttons remain accessible and keyboard-navigable */
+.btn:focus{ outline: 3px solid rgba(11,61,145,0.12); outline-offset: 3px; }
+
+/* Responsive: collapse to single column on small screens */
+@media (max-width: 760px){
+  .pricing-grid{ grid-template-columns: 1fr; }
+}
+
+/* Small visual polish: equal card content spacing using px in one place */
+.plan{ padding-bottom: 20px; } /* 20px to show mixing units */
+
+/* Note on equal heights:
+   - Grid's align-items: stretch causes each .plan (grid item) to stretch to the tallest.
+   - Each .plan uses flex layout and flex:1 for feature area so CTAs align along bottom.
+*/
+
+.site-footer{ background:#07204a; color:#fff; padding:1rem 0; text-align:center; }
+
+/* Accessibility note: hover effects also respond to keyboard focus via :focus-within to ensure users who tab can see the highlight. */

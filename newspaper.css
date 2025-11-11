@@ -1,0 +1,127 @@
+/* newspaper.css
+   Magazine/Newspaper column layout using CSS multi-column properties.
+   - Creates 3 vertical columns via column-count and column-gap.
+   - Heading spans all columns using column-span: all.
+   - Text is justified and uses custom serif font styles for a print-like feel.
+   - Includes a floated image aligned left inside the first paragraph.
+   - Adds background color and padding around main content and keeps layout readable on resize.
+
+   Units used: px, rem, %, vh, em
+*/
+
+:root{
+  --page-bg: #f3f6f8;     /* soft page background */
+  --content-bg: #ffffff;  /* main content card */
+  --accent: #0b3d91;
+  --text: #0b1320;
+  --max-width: 1100px;
+}
+
+*{ box-sizing: border-box; }
+html, body{ height: 100%; }
+body{
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif; /* custom serif styles */
+  background: var(--page-bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 18px; /* comfortable reading size */
+}
+
+.container{
+  width: 92%;
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.site-header{
+  padding: 1.25rem 0; /* rem */
+  text-align: center;
+  background: transparent;
+}
+.site-title{ margin: 0; font-size: 2rem; letter-spacing: 0.02em; }
+.kicker{ margin: 0.25rem 0 0 0; color: rgba(11,61,145,0.85); font-weight: 600; }
+
+/* Main page area with padded background to mimic a magazine column block */
+.page{
+  background: var(--content-bg);
+  margin-top: 1rem;
+  padding: 2rem 2.5rem; /* padding around main content */
+  border-radius: 8px;
+  box-shadow: 0 12px 34px rgba(9,18,28,0.06);
+}
+
+.article{
+  /* Multi-column properties */
+  column-count: 3;        /* three vertical columns */
+  column-gap: 2rem;      /* gap between columns */
+  column-rule: 1px solid rgba(10,20,30,0.04); /* subtle dividing rule */
+  text-align: justify;   /* justify all text */
+  /* control hyphenation for better justification when supported */
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
+  hyphens: auto;
+}
+
+/* Heading that spans across all columns */
+.article-head{
+  /* column-span: all makes this element span the full width */
+  column-span: all;
+  -webkit-column-span: all; /* vendor prefix */
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+/* Float image in the first paragraph to align left of the text */
+.float-left{
+  float: left;
+  width: 40%;              /* % so it scales relative to the column width */
+  max-width: 220px;        /* px fallback */
+  margin: 0 1rem 0.75rem 0; /* spacing around the image */
+  border-radius: 6px;
+  box-shadow: 0 8px 22px rgba(9,18,28,0.08);
+  /* ensure the floated element does not break columns unexpectedly */
+}
+
+/* Ensure images don't exceed the container */
+.article img{ display: block; max-width: 100%; height: auto; }
+
+/* Paragraph spacing: use margin to separate paragraphs */
+.article p{ margin: 0 0 1rem 0; }
+
+/* Responsive adjustments: fewer columns on narrower screens for readability */
+@media (max-width: 1000px){
+  .article{ column-count: 2; }
+  .float-left{ width: 48%; max-width: 260px; }
+}
+
+@media (max-width: 600px){
+  .article{
+    column-count: 1; /* single column on small screens */
+    column-rule: none;
+  }
+  .float-left{
+    float: none; /* disable float on very small screens so image sits inline */
+    display: block;
+    margin: 0 0 1rem 0;
+    width: 100%;
+    max-width: none;
+  }
+  .page{ padding: 1rem; }
+}
+
+/* Small typographic polish */
+.article em{ font-style: italic; }
+
+/* Footer */
+.site-footer{ text-align: center; padding: 1rem 0; color: rgba(11,17,26,0.6); }
+
+/* Notes in comments:
+   - column-span: all is used on the article heading so it spans across all columns.
+   - Using hyphens and justified text improves the optical layout for multi-column text.
+   - The floated image is percentage-based so it scales with the column width; on very narrow screens float is disabled to preserve readability.
+*/

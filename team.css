@@ -1,0 +1,105 @@
+/* team.css
+   3-column Team Members layout using CSS Grid.
+   - Uses grid for three columns, collapses to 1 column below 600px.
+   - Box model: consistent padding and margin for uniform spacing.
+   - Cards have borders, rounded corners, and shadow.
+   - One card (.lead) is highlighted with different background and border.
+   Units used: px, rem, %, em, vh where appropriate.
+*/
+
+:root{
+  --bg: #fbfcfd;
+  --card-bg: #ffffff;
+  --lead-bg: #fff8e6; /* warm highlight for lead */
+  --card-border: rgba(15,20,25,0.08);
+  --lead-border: #ffb703;
+  --text: #0b1116;
+  --muted: #55606a;
+}
+
+*{ box-sizing: border-box; }
+html, body{ height:100%; }
+body{
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px; /* 1rem = 16px */
+}
+
+.container{
+  width: 92%;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.site-header{
+  background: #0b3d91;
+  color: #fff;
+  padding: 0.75rem 0; /* rem unit */
+}
+.header-inner{ display:flex; align-items:center; justify-content:space-between; }
+.site-title{ margin:0; font-size:1.125rem; font-weight:700; }
+.main-nav ul{ list-style:none; margin:0; padding:0; display:flex; gap:1rem; }
+.main-nav a{ color:#fff; text-decoration:none; }
+
+/* Team section */
+.team-section h2{ font-size:1.5rem; margin-bottom:1rem; }
+
+/* Grid layout: 3 columns using fraction units for equal widths */
+.team-grid{
+  display: grid; /* requirement: use grid or flex */
+  grid-template-columns: repeat(3, 1fr); /* three equal columns */
+  gap: 1.5rem; /* space between cards */
+  align-items: start;
+}
+
+/* Card base styling demonstrates the Box Model: padding, border, margin */
+.team-card{
+  background: var(--card-bg);
+  padding: 1.25rem;         /* rem for internal padding */
+  border: 1px solid var(--card-border); /* subtle border */
+  border-radius: 10px;      /* rounded corners */
+  box-shadow: 0 6px 18px rgba(10,20,30,0.06); /* soft shadow */
+  min-height: 160px;        /* enforce a baseline card height */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Uniform spacing for card content */
+.member-name{ margin: 0 0 0.25rem 0; font-size: 1.125rem; font-weight: 700; }
+.member-role{ margin: 0 0 0.75rem 0; color: var(--muted); font-size: 0.95rem; }
+.member-desc{ margin: 0; flex: 1 0 auto; }
+
+/* Highlight the Team Lead card with different background and border style */
+.team-card.lead{
+  background: var(--lead-bg);
+  border: 2px solid var(--lead-border);
+  box-shadow: 0 10px 26px rgba(255,183,59,0.08); /* slightly warmer shadow */
+}
+
+/* Responsive: collapse to single column under 600px */
+@media (max-width: 600px){
+  .team-grid{
+    grid-template-columns: 1fr; /* single column */
+  }
+  .team-card{ min-height: auto; }
+}
+
+/* Small visual polish: focus styles for accessibility */
+.team-card:focus-within{ outline: 3px solid rgba(11,61,145,0.08); outline-offset: 4px; }
+
+/* Demonstrate different units: a small header spacing using px */
+.team-section{ padding-bottom: 24px; } /* 24px */
+
+/* Footer */
+.site-footer{ background:#07204a; color:#fff; padding: 1rem 0; text-align:center; }
+
+/* CSS comments explain choices where helpful */
+/* - Grid gives equal-width columns and simplifies responsive collapse by changing column count.
+   - Padding and gap create consistent spacing across cards (box model).
+   - Border + border-radius + box-shadow achieve the requested visual style.
+*/

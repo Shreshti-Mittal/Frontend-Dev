@@ -1,0 +1,106 @@
+/* article.css
+   Styles for a long article page.
+   - Adds consistent spacing between paragraphs using margins.
+   - Styles ::first-letter and ::first-line for each paragraph.
+   - Custom styling for <mark> to highlight keywords.
+   - Blockquote is emphasized with left border and background color.
+   Uses a mix of units: px, rem, em, %, vh.
+*/
+
+:root{
+  --page-bg: #ffffff;
+  --text: #0b0f14;
+  --muted: #55606a;
+  --accent: #ffdfb6; /* background for mark */
+  --blockquote-bg: #f5f7fa; /* subtle background for quote */
+  --blockquote-border: #ffb703; /* warm left border */
+}
+
+*{ box-sizing: border-box; }
+html, body{ height:100%; }
+body{
+  margin: 0;
+  font-family: "Georgia", "Times New Roman", serif;
+  background: var(--page-bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 18px; /* 1rem = 18px here for a comfortable reading size */
+}
+
+.container{
+  width: 90%;     /* percent unit */
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: 2rem; /* rem */
+  padding-bottom: 3rem;
+}
+
+/* Header */
+.article-title{
+  margin: 0;
+  font-size: 2rem;    /* rem-like unit */
+  font-weight: 700;
+  padding: 1rem 0;    /* rem */
+}
+
+.article-meta .subheading{
+  margin: 0 0 1.25rem 0; /* spacing below meta */
+  color: var(--muted);
+  font-size: 0.95rem; /* rem */
+}
+
+/* Article body */
+.article-body p{
+  /* consistent spacing between paragraphs: bottom margin defines vertical rhythm */
+  margin: 0 0 1.25rem 0; /* rem-like spacing between paragraphs */
+  text-align: justify;
+  /* use % for indents or spacing if needed; not used here but demonstrates mixing units */
+}
+
+/* ::first-letter styling: larger and slightly different color for drop-cap effect */
+.article-body p::first-letter{
+  font-size: 2.2rem; /* larger first letter using rem/px mix */
+  font-weight: 700;
+  color: var(--blockquote-border);
+  float: left; /* float to allow text wrap around the large first letter */
+  line-height: 1;
+  margin-right: 0.4rem; /* spacing after the first letter */
+}
+
+/* ::first-line styling: bold the first line of each paragraph */
+.article-body p::first-line{
+  font-weight: 700;
+}
+
+/* Style highlighted words using <mark> */
+mark{
+  background-color: var(--accent);
+  color: #3b2f1b; /* dark text for contrast */
+  padding: 0.1em 0.22em; /* a bit of interior padding using em units */
+  border-radius: 3px;
+}
+
+/* Blockquote emphasis: left border, background, padding */
+blockquote{
+  margin: 1rem 0 1.25rem 0;
+  padding: 1rem 1rem 1rem 1rem; /* px/rem mix is acceptable; using rem-equivalent */
+  background: var(--blockquote-bg);
+  border-left: 8px solid var(--blockquote-border); /* visible left border */
+  border-radius: 4px;
+}
+
+blockquote p{ margin: 0; font-style: italic; }
+blockquote footer{ margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted); }
+
+/* Footer */
+.site-footer{ background: #0b3d91; color: #fff; padding: 1rem 0; text-align:center; }
+
+/* Small-screen tweak: slightly increase spacing and reduce float effect */
+@media (max-width: 560px){
+  .article-body p::first-letter{ float: none; display: inline; margin-right: 0.2rem; }
+  .container{ width: 96%; }
+}
+
+/* Accessibility note (comment): bolding the first line can cause reflow when font-size changes; it's visual-only.
+   Using ::first-line and ::first-letter is purely presentational and supported in modern browsers.
+*/

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact — Get in touch</title>
+  <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="site-title">Contact Us</h1>
+    </div>
+  </header>
+
+  <!-- Center the form vertically and horizontally using flexbox on the .center-area -->
+  <main class="center-area">
+    <form class="contact-form container" action="#" method="post" novalidate>
+      <h2>Send us a message</h2>
+
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" placeholder="Your full name" required>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+      <label for="subject">Subject</label>
+      <input id="subject" name="subject" type="text" placeholder="Short subject" required>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="8" placeholder="Write your message here..." required></textarea>
+
+      <div class="form-actions">
+        <button type="submit" class="btn">Send Message</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2025 Example Company</p>
+    </div>
+  </footer>
+</body>
+</html>
