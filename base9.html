@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card Flip Animation</title>
+  <style>
+    :root{
+      --card-width:320px;
+      --card-height:420px;
+      --accent:#0b74de;
+      --primary:#2b6cb0;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      color:#102a43;
+    }
+
+    h1{
+      color:white;
+      margin:0 0 40px;
+      font-size:1.8rem;
+      text-align:center;
+    }
+
+    /* Container with perspective for 3D effect */
+    .flip-container{
+      perspective:1000px;
+      width:var(--card-width);
+      height:var(--card-height);
+      margin-bottom:20px;
+    }
+
+    /* Card with 3D transform handling */
+    .flip-card{
+      width:100%;
+      height:100%;
+      position:relative;
+      transition:transform 0.6s;
+      transform-style:preserve-3d;
+    }
+
+    /* Hover effect: flip 180 degrees */
+    .flip-container:hover .flip-card{
+      transform:rotateY(180deg);
+    }
+
+    /* Front and back faces */
+    .flip-front, .flip-back{
+      position:absolute;
+      width:100%;
+      height:100%;
+      backface-visibility:hidden;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      border-radius:12px;
+      padding:20px;
+      text-align:center;
+    }
+
+    /* Front side styling */
+    .flip-front{
+      background:white;
+      box-shadow:0 12px 32px rgba(0,0,0,0.15);
+    }
+    .flip-front img{
+      width:100%;
+      height:200px;
+      object-fit:cover;
+      border-radius:8px;
+      margin-bottom:16px;
+    }
+    .flip-front h2{
+      margin:0;
+      color:var(--primary);
+      font-size:1.4rem;
+    }
+
+    /* Back side styling (rotated 180 degrees) */
+    .flip-back{
+      background:linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color:white;
+      transform:rotateY(180deg);
+      box-shadow:0 12px 32px rgba(0,0,0,0.15);
+    }
+    .flip-back h3{
+      margin:0 0 12px;
+      font-size:1.2rem;
+    }
+    .flip-back p{
+      margin:0;
+      line-height:1.6;
+      font-size:0.95rem;
+    }
+
+    /* Text below card */
+    .hint{
+      color:white;
+      font-size:0.9rem;
+      opacity:0.8;
+      margin-top:20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hover to Flip</h1>
+  
+  <div class="flip-container">
+    <div class="flip-card">
+      <!-- Front side -->
+      <div class="flip-front">
+        <img src="https://images.unsplash.com/photo-1522202176988-696ce933da5a" alt="Web Design">
+        <h2>Web Design</h2>
+      </div>
+      
+      <!-- Back side -->
+      <div class="flip-back">
+        <h3>Learn More</h3>
+        <p>Explore the art of creating beautiful, functional interfaces that delight users and solve real problems through thoughtful design and clean code.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="hint">💡 Hover over the card to see the flip animation</p>
+</body>
+</html>

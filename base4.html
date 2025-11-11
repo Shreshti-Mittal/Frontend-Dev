@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reflections on Design</title>
+  <style>
+    :root{--max-width:900px;--lead-color:#2b6cb0;--mark-bg:#fff2a8;--blockquote-bg:#fff7e6;--blockquote-border:#f5c26b}
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      color:#102a43;
+      background:#f7f9fb;
+      display:flex;
+      justify-content:center;
+      padding:36px 16px;
+    }
+    .container{width:100%;max-width:var(--max-width);background:white;padding:28px 36px;border-radius:8px;box-shadow:0 10px 30px rgba(16,42,67,0.06)}
+
+    header h1{margin:0 0 8px 0;font-size:2rem;color:var(--lead-color)}
+    .meta{margin:0 0 20px 0;color:#567; font-style:italic}
+
+    article p{margin:0 0 1.25rem 0;line-height:1.7;font-size:1rem}
+
+    /* Style first letter larger */
+    article p::first-letter{font-size:2.6rem;font-weight:700;float:left;line-height:1;margin-right:8px;color:var(--lead-color)}
+
+    /* Make first line bold */
+    article p::first-line{font-weight:700}
+
+    /* Mark styling */
+    mark{background:var(--mark-bg);padding:0 .12em;border-radius:2px}
+
+    /* Emphasized blockquote */
+    blockquote{
+      margin:1.25rem 0;padding:12px 16px;background:var(--blockquote-bg);border-left:6px solid var(--blockquote-border);border-radius:4px;color:#4b2e05
+    }
+
+    /* Small screens: reduce padding */
+    @media (max-width:480px){
+      .container{padding:18px}
+      header h1{font-size:1.5rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Reflections on Design</h1>
+      <p class="meta">By Shreshti Mittal — November 10, 2025</p>
+    </header>
+
+    <article>
+      <p>Design is more than appearance; it shapes how we interact with the world. <mark>Good design</mark> anticipates needs and removes friction, making tasks feel effortless and meaningful.</p>
+
+      <p>When we approach a problem, the first step is observation. Learn from users, but also from unexpected sources — nature, art, or even everyday tools. These observations often become the seeds of innovative solutions.</p>
+
+      <p>Consistency matters. From typography to spacing, consistent patterns give users confidence. Yet, <mark>variation</mark> has its place to draw attention and create hierarchy — used sparingly, it becomes powerful.</p>
+
+      <blockquote>
+        Good design is the intersection of clarity and empathy; it’s not just what something looks like, but how it makes people feel.
+      </blockquote>
+
+      <p>Iteration is essential. Rarely does the first version become the final product. Test early, fail fast, and refine. Each loop improves clarity and reduces noise.</p>
+
+      <p>Finally, remember that design is collaborative. Engineers, designers, and stakeholders must align on purpose and constraints. This shared understanding leads to products that serve real human needs.</p>
+    </article>
+  </div>
+</body>
+</html>

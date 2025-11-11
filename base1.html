@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Portfolio — Shreshti Mittal</title>
+	<style>
+		:root{--max-width:1100px;--accent:#0b74de}
+		*{box-sizing:border-box}
+		body{
+			font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+			color:#222;
+			margin:0;
+			display:flex;
+			min-height:100vh;
+			flex-direction:column;
+			align-items:center; 
+			justify-content:flex-start;
+		}
+		.container{
+			width:100%;
+			max-width:var(--max-width);
+			padding:20px;
+			display:flex;
+			flex-direction:column;
+			min-height:100vh;
+		}
+
+		
+		header{
+			display:flex; 
+			align-items:center; /* center vertically */
+			justify-content:space-between; 
+			padding:16px 0;
+			border-bottom:1px solid #eee;
+		}
+		.site-title{font-size:1.5rem;font-weight:700}
+		nav a{margin-left:16px;color:var(--accent);text-decoration:none;font-weight:600}
+
+		/* Main area: About + Image side-by-side */
+		main{
+			display:flex; /* side-by-side */
+			flex:1;
+			gap:24px;
+			align-items:center; /* center vertically */
+			justify-content:center; /* center horizontally */
+			padding:48px 0;
+		}
+		.about{flex:1;min-width:220px}
+		.about h2{margin-top:0}
+		.portrait{flex:1;display:flex;align-items:center;justify-content:center}
+		.portrait img{max-width:100%;height:auto;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+
+		/* Footer */
+		footer{padding:16px 0;border-top:1px solid #eee;text-align:center}
+
+		/* Responsive: stack vertically under 700px */
+		@media (max-width:700px){
+			header{flex-direction:row;align-items:center;justify-content:space-between}
+			main{flex-direction:column;align-items:center;justify-content:center;padding:24px 0}
+			nav a{margin-left:12px}
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<header>
+			<div class="site-title">Shreshti Mittal</div>
+			<nav>
+				<a href="#about">About</a>
+				<a href="#projects">Projects</a>
+				<a href="#contact">Contact</a>
+			</nav>
+		</header>
+
+		<main>
+			<section id="about" class="about">
+				<h2>About Me</h2>
+				<p>
+					I'm a third year student at GLA university looking forward for my placement.
+				</p>
+				<p>
+					This simple portfolio layout demonstrates Flexbox for the header and main area, and
+					stacks the layout vertically when the viewport is narrower than 700px.
+				</p>
+			</section>
+
+			<section class="portrait">
+				
+				<img src="bluebell.jpg" alt="Portrait">
+			</section>
+		</main>
+
+		<footer>&copy; 2025 Shreshti Mittal. All rights reserved.</footer>
+	</div>
+</body>
+</html>
+

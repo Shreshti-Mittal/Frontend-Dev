@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo Gallery</title>
+  <style>
+    :root{
+      --overlay-bg:rgba(0,0,0,0.7);
+      --text-light:#fff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:#f3f6fb;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      padding:32px 16px;
+    }
+
+    .container{width:100%;max-width:1200px}
+    h1{text-align:center;margin:0 0 24px;color:#102a43}
+
+    /* Gallery grid */
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+      gap:24px;
+      grid-auto-rows:300px;
+    }
+
+    /* Image wrapper and hover effects */
+    .image-wrap{
+      position:relative;
+      overflow:hidden;
+      border-radius:12px;
+      box-shadow:0 8px 24px rgba(0,0,0,0.12);
+      cursor:pointer;
+      height:100%;
+    }
+
+    .image-wrap img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform 0.4s ease;
+    }
+
+    /* Hover effects */
+    .image-wrap:hover img{
+      transform:scale(1.1);
+    }
+
+    /* Caption overlay */
+    .caption{
+      position:absolute;
+      bottom:0;
+      left:0;
+      right:0;
+      padding:20px;
+      background:var(--overlay-bg);
+      color:var(--text-light);
+      opacity:0;
+      transform:translateY(20px);
+      transition:all 0.3s ease;
+    }
+
+    .image-wrap:hover .caption{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .caption h3{
+      margin:0 0 8px;
+      font-size:1.1rem;
+    }
+
+    .caption p{
+      margin:0;
+      font-size:0.9rem;
+      opacity:0.9;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width:900px){
+      .gallery{grid-template-columns:repeat(2, 1fr)}
+    }
+    @media (max-width:600px){
+      .gallery{
+        grid-template-columns:1fr;
+        grid-auto-rows:250px;
+      }
+      body{padding:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Photo Gallery</h1>
+    <div class="gallery">
+      <div class="image-wrap">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05" alt="Sunrise over mountains">
+        <div class="caption">
+          <h3>Mountain Sunrise</h3>
+          <p>Early morning light breaks over the mountain peaks</p>
+        </div>
+      </div>
+
+      <div class="image-wrap">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e" alt="Forest path">
+        <div class="caption">
+          <h3>Forest Path</h3>
+          <p>Sunlight filters through dense forest canopy</p>
+        </div>
+      </div>
+
+      <div class="image-wrap">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt="Beach sunset">
+        <div class="caption">
+          <h3>Coastal Sunset</h3>
+          <p>Golden hour at a pristine beach</p>
+        </div>
+      </div>
+
+      <div class="image-wrap">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba" alt="Night sky">
+        <div class="caption">
+          <h3>Starry Night</h3>
+          <p>The Milky Way stretches across mountain peaks</p>
+        </div>
+      </div>
+
+      <div class="image-wrap">
+        <img src="https://images.unsplash.com/photo-1426604966848-d7adac402bff" alt="Waterfall">
+        <div class="caption">
+          <h3>Hidden Falls</h3>
+          <p>Water cascades through ancient rocks</p>
+        </div>
+      </div>
+
+      <div class="image-wrap">
+        <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e" alt="Plains">
+        <div class="caption">
+          <h3>Rolling Plains</h3>
+          <p>Vast grasslands stretch to the horizon</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

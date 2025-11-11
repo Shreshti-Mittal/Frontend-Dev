@@ -1,0 +1,177 @@
+  <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing Plans</title>
+  <style>
+    :root{
+      --accent:#0b74de;
+      --popular-accent:#2b6cb0;
+      --popular-bg:#ebf4ff;
+      --hover-bg:#f7f9fc;
+      --border:#e2e8f0;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:#102a43;
+      background:#f7f9fc;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      padding:32px 16px;
+    }
+
+    .container{width:100%;max-width:1100px}
+    h1{text-align:center;margin:0 0 24px}
+
+    /* Pricing grid */
+    .pricing{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr); /* three equal columns */
+      gap:24px;
+      align-items:stretch; /* ensure equal heights */
+    }
+
+    /* Plan card styling */
+    .plan{
+      background:white;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:24px;
+      transition:all 0.3s ease;
+      display:flex;
+      flex-direction:column;
+    }
+    .plan:hover{
+      transform:scale(1.03);
+      background:var(--hover-bg);
+      box-shadow:0 12px 36px rgba(16,42,67,0.15);
+    }
+
+    /* Popular plan highlight */
+    .popular{
+      background:var(--popular-bg);
+      border:2px solid var(--popular-accent);
+      position:relative;
+    }
+    .popular::before{
+      content:'Most Popular';
+      position:absolute;
+      top:-12px;
+      left:50%;
+      transform:translateX(-50%);
+      background:var(--popular-accent);
+      color:white;
+      padding:4px 12px;
+      border-radius:20px;
+      font-size:0.875rem;
+      font-weight:600;
+    }
+
+    /* Plan content */
+    .plan h2{margin:0 0 8px;font-size:1.5rem}
+    .price{
+      font-size:2.5rem;
+      font-weight:700;
+      margin:16px 0;
+      color:var(--accent);
+    }
+    .popular .price{color:var(--popular-accent)}
+    .period{font-size:1rem;color:#567;font-weight:400}
+
+    /* Features list */
+    .features{
+      list-style:none;
+      padding:0;
+      margin:0 0 24px;
+      flex:1; /* push button to bottom */
+    }
+    .features li{
+      padding:8px 0 8px 28px;
+      position:relative;
+    }
+    .features li::before{
+      content:'✓';
+      position:absolute;
+      left:0;
+      color:var(--accent);
+      font-weight:bold;
+    }
+
+    /* CTA button */
+    .cta{
+      display:inline-block;
+      background:var(--accent);
+      color:white;
+      text-decoration:none;
+      padding:12px 24px;
+      border-radius:6px;
+      font-weight:600;
+      text-align:center;
+      transition:all 0.2s ease;
+    }
+    .cta:hover{background:var(--popular-accent)}
+    .popular .cta{background:var(--popular-accent)}
+    .popular .cta:hover{opacity:0.9}
+
+    /* Responsive: stack vertically on mobile */
+    @media (max-width:800px){
+      .pricing{
+        grid-template-columns:1fr;
+        max-width:400px;
+        margin:0 auto;
+      }
+      .plan:hover{transform:scale(1.02)}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Choose Your Plan</h1>
+    <div class="pricing">
+      <article class="plan">
+        <h2>Basic</h2>
+        <div class="price">$9<span class="period">/mo</span></div>
+        <ul class="features">
+          <li>1 User</li>
+          <li>5GB Storage</li>
+          <li>Basic Support</li>
+          <li>Simple Analytics</li>
+        </ul>
+        <a href="#basic" class="cta">Get Started</a>
+      </article>
+
+      <article class="plan popular">
+        <h2>Standard</h2>
+        <div class="price">$29<span class="period">/mo</span></div>
+        <ul class="features">
+          <li>5 Users</li>
+          <li>50GB Storage</li>
+          <li>Priority Support</li>
+          <li>Advanced Analytics</li>
+          <li>Custom Reports</li>
+        </ul>
+        <a href="#standard" class="cta">Get Started</a>
+      </article>
+
+      <article class="plan">
+        <h2>Premium</h2>
+        <div class="price">$99<span class="period">/mo</span></div>
+        <ul class="features">
+          <li>Unlimited Users</li>
+          <li>500GB Storage</li>
+          <li>24/7 Support</li>
+          <li>Advanced Analytics</li>
+          <li>Custom Reports</li>
+          <li>API Access</li>
+        </ul>
+        <a href="#premium" class="cta">Get Started</a>
+      </article>
+    </div>
+  </div>
+</body>
+</html>

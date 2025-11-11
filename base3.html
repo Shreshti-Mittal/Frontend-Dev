@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Team Members</title>
+	<style>
+		:root{--card-bg:#ffffff;--lead-bg:#fff7e6;--lead-border:#f5c26b;--accent:#0b74de}
+		*{box-sizing:border-box}
+		body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial;background:#f3f6fb;color:#102a43;display:flex;align-items:center;justify-content:center;padding:32px}
+		.container{width:100%;max-width:1000px}
+
+		h1{margin:0 0 18px 0;text-align:center}
+
+		/* Team row: 3 columns on desktop */
+		.team{
+			display:flex; /* align cards in one row */
+			gap:20px;
+			align-items:stretch; /* equal heights */
+			justify-content:space-between;
+		}
+
+		/* Card styling using Box Model (padding/margin) */
+		.member{
+			background:var(--card-bg);
+			border:1px solid rgba(16,42,67,0.08);
+			border-radius:12px;
+			box-shadow:0 8px 24px rgba(16,42,67,0.06);
+			padding:20px; /* uniform padding */
+			margin:0; /* margins handled by gap on container */
+			flex:1 1 0; /* allow equal-width columns */
+			display:flex;
+			flex-direction:column;
+			transition:transform .2s ease, box-shadow .2s ease;
+		}
+		.member:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(16,42,67,0.10)}
+
+		.member h3{margin:0 0 8px 0;font-size:1.1rem}
+		.role{color:var(--accent);font-weight:700;margin-bottom:12px}
+		.bio{flex:1;margin:0 0 12px 0;line-height:1.45}
+
+		/* Highlighted Team Lead card */
+		.lead{background:var(--lead-bg);border:2px solid var(--lead-border)}
+
+		/* Responsive: stack to single column under 600px */
+		@media (max-width:600px){
+			.team{flex-direction:column}
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<h1>Our Team</h1>
+		<section class="team" aria-label="Team members">
+			<article class="member lead" aria-labelledby="name-1">
+				<h3 id="name-1">Shreshti Mittal</h3>
+				<div class="role">Team Lead</div>
+				<p class="bio">Shreshti coordinates the team and drives product strategy. She focuses on alignment between design and engineering and mentors the team to deliver customer-focused features.</p>
+			</article>
+
+			<article class="member" aria-labelledby="name-2">
+				<h3 id="name-2"></h3>Aditya Kumar Sharma</h3>
+				<div class="role">Senior Developer</div>
+				<p class="bio">Aditya builds scalable front-end systems, leads code quality initiatives, and helps design component APIs that are reusable and testable across projects.</p>
+			</article>
+
+			<article class="member" aria-labelledby="name-3">
+				<h3 id="name-3">Saumya Agrawal</h3>
+				<div class="role">Product Designer</div>
+				<p class="bio">Saumya designs user experiences and prototypes. She focuses on accessibility and research-driven design to improve usability and engagement.</p>
+			</article>
+		</section>
+	</div>
+</body>
+</html>
+
