@@ -1,0 +1,37 @@
+/* Button collection styles */
+:root{--primary:#2563eb;--primary-dark:#1e40af;--muted:#6b7280;--outline:#334155}
+html,body{height:100%;margin:0;font-family:Segoe UI, Roboto, system-ui, Arial, sans-serif;background:#f8fafc;color:#0f172a}
+.wrap{max-width:900px;margin:36px auto;padding:20px}
+h1{margin:0 0 16px;font-size:1.4rem}
+.buttons{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn{padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600;box-shadow:0 6px 18px rgba(2,6,23,0.08);transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease,color .12s ease;display:inline-flex;align-items:center;justify-content:center}
+
+/* Primary button */
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+.btn-primary:active{transform:translateY(0);box-shadow:0 4px 10px rgba(16,24,40,0.12)}
+.btn-primary:focus{outline:3px solid rgba(37,99,235,0.18);outline-offset:4px}
+
+/* Secondary */
+.btn-secondary{background:#eef2ff;color:var(--primary-dark);border:1px solid #dbeafe}
+.btn-secondary:hover{background:#e0e7ff;transform:translateY(-2px)}
+.btn-secondary:focus{outline:3px solid rgba(30,64,175,0.12);outline-offset:4px}
+
+/* Outline */
+.btn-outline{background:transparent;border:2px solid var(--outline);color:var(--outline)}
+.btn-outline:hover{background:rgba(51,65,85,0.06);transform:translateY(-2px)}
+.btn-outline:focus{outline:3px solid rgba(51,65,85,0.12);outline-offset:4px}
+
+/* Disabled */
+.btn[disabled],.btn-disabled{background:#f1f5f9;color:var(--muted);cursor:not-allowed;box-shadow:none;transform:none;opacity:0.9}
+.btn[disabled]:hover{transform:none}
+
+/* Small accessibility tweak: keyboard focus visible even with mouse users */
+@media (prefers-reduced-motion:reduce){
+  .btn{transition:none}
+}
+
+/* Responsive spacing */
+@media (max-width:520px){
+  .buttons{gap:10px}
+}

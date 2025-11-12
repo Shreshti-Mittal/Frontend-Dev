@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CSS Animations Demo</title>
+    <link rel="stylesheet" href="animation.css">
+  </head>
+  <body>
+    <main class="stage">
+      <h1>CSS Animations</h1>
+
+      <section class="animations">
+        <div class="anim-card">
+          <div class="moving-box" aria-hidden="true"></div>
+          <p class="label">Moving box — plays left/right (alternate)</p>
+        </div>
+
+        <div class="anim-card">
+          <div class="bouncing-ball" aria-hidden="true"></div>
+          <p class="label">Bouncing ball — translates vertically with ease-in-out</p>
+        </div>
+
+        <div class="anim-card">
+          <p class="color-text">Colorful text</p>
+          <p class="label">Color-changing text — cycles colors and alternates direction</p>
+        </div>
+      </section>
+
+      <p class="hint">Animations use <code>@keyframes</code>, <code>animation-delay</code>, <code>animation-iteration-count</code>, and <code>animation-direction</code>. Press Tab to focus the page elements; animations respect <code>prefers-reduced-motion</code>.</p>
+    </main>
+  </body>
+</html>

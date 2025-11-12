@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CSS Selectors Practice</title>
+    <link rel="stylesheet" href="practice.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>CSS Selectors — Practice & Examples</h1>
+      <p class="lead">Element, class, ID, attribute selectors and combinators (>, +, ~, descendant)</p>
+    </header>
+
+    <main class="content">
+      <section class="example" id="element-example">
+        <h2>Element selector</h2>
+        <p>This paragraph uses the element selector <code>p</code>.</p>
+        <p>Another paragraph to show consistent element styling.</p>
+      </section>
+
+      <section class="example">
+        <h2>Class selector</h2>
+        <p class="highlight">This paragraph uses the class selector <code>.highlight</code>.</p>
+        <p class="note">This paragraph uses another class <code>.note</code>.</p>
+      </section>
+
+      <section class="example">
+        <h2>ID selector</h2>
+        <p id="unique">This paragraph is targeted by the ID selector <code>#unique</code>.</p>
+      </section>
+
+      <section class="example">
+        <h2>Attribute selector</h2>
+        <p><a href="#" data-role="external">External link (data-role="external")</a></p>
+        <p><a href="#" target="_blank">Open in new tab (target="_blank")</a></p>
+      </section>
+
+      <section class="example">
+        <h2>Combinators</h2>
+        <h3>Child combinator ( &gt; )</h3>
+        <ul class="parent">
+          <li>Parent item
+            <ul>
+              <li>Nested child (not direct child of .parent)</li>
+            </ul>
+          </li>
+          <li>Direct child</li>
+        </ul>
+
+        <h3>Adjacent sibling ( + )</h3>
+        <h4>Heading above</h4>
+        <p>The paragraph immediately after the h4 is selected with <code>h4 + p</code>.</p>
+
+        <h3>General sibling ( ~ )</h3>
+        <h4>First heading</h4>
+        <p>First paragraph sibling.</p>
+        <p>Second paragraph sibling (also matched by <code>h4 ~ p</code>).</p>
+
+        <h3>Descendant selector</h3>
+        <div class="box">
+          <p>Paragraph inside <code>.box p</code> — matched by the descendant selector.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Footer — practice page for CSS selectors. Use the stylesheet comments to learn what each rule does.</p>
+    </footer>
+  </body>
+</html>

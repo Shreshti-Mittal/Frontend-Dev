@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CSS Tooltip demo</title>
+    <link rel="stylesheet" href="tooltip.css">
+  </head>
+  <body>
+    <main class="center">
+      <h1>CSS-only Tooltips</h1>
+
+      <div class="examples">
+        <div class="tooltip" tabindex="0">
+          <span class="trigger">🔍</span>
+          <span class="tooltip-text">Search the site</span>
+        </div>
+
+        <div class="tooltip" tabindex="0">
+          <span class="trigger">Profile</span>
+          <span class="tooltip-text">View profile settings</span>
+        </div>
+
+        <div class="tooltip" tabindex="0">
+          <button class="icon-btn">⚙️</button>
+          <span class="tooltip-text">Settings</span>
+        </div>
+
+        <div class="tooltip" tabindex="0">
+          <span class="trigger">Help</span>
+          <span class="tooltip-text">Read documentation</span>
+        </div>
+      </div>
+
+      <p class="hint">Hover any item (or focus with Tab) to see the tooltip fade in. Tooltips are positioned above the element and use only CSS transitions.</p>
+    </main>
+  </body>
+</html>

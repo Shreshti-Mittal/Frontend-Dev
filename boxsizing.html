@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Box-sizing Comparison</title>
+    <link rel="stylesheet" href="boxsizing.css">
+  </head>
+  <body>
+    <main class="stage">
+      <h1>box-sizing: content-box vs border-box</h1>
+
+      <p class="intro">Two boxes below use the same width, padding and border. The left one uses the default <code>content-box</code>, the right one uses <code>box-sizing: border-box</code>. Resize the window to see responsive stacking.</p>
+
+      <section class="compare" aria-label="Box-sizing comparison">
+        <figure class="compare-item">
+          <div class="box content-box-sample">
+            <p class="box-label">content-box (default)</p>
+            <p class="box-info">width: 300px; padding: 24px; border: 8px;</p>
+          </div>
+          <figcaption>Default: padding and border are added to the width.</figcaption>
+        </figure>
+
+        <figure class="compare-item">
+          <div class="box border-box-sample">
+            <p class="box-label">border-box</p>
+            <p class="box-info">width: 300px; padding: 24px; border: 8px;</p>
+          </div>
+          <figcaption>With <code>border-box</code>: padding and border are included inside the width.</figcaption>
+        </figure>
+      </section>
+
+      <section class="notes">
+        <h2>Explanation</h2>
+        <p>Using <code>content-box</code> the element's content area is the specified width and padding/border increase the total rendered size. With <code>border-box</code> the specified width includes padding and border, so the total width stays the same.</p>
+      </section>
+    </main>
+  </body>
+</html>

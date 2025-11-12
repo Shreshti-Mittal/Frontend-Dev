@@ -1,0 +1,61 @@
+/* Base layout and spacing */
+:root{--bg:#ffffff;--muted:#6b7280;--accent:#2563eb}
+html,body{height:100%;margin:0;font-family:Segoe UI, Roboto, system-ui, Arial,sans-serif;background:#f7fafc;color:#0f172a}
+.site-header,.site-footer{max-width:900px;margin:20px auto;padding:16px}
+.content{max-width:900px;margin:0 auto;padding:16px}
+.lead{margin-top:6px;color:var(--muted)}
+.example{background:var(--bg);padding:14px 16px;border-radius:8px;margin-bottom:14px;box-shadow:0 1px 6px rgba(2,6,23,0.06)}
+
+/* Element selector: style all paragraphs */
+/* Applies to every <p> element on the page */
+p{
+  line-height:1.55;
+  margin:8px 0;
+  color:#0f172a;
+}
+
+/* Class selector: .highlight and .note */
+/* Use .highlight to draw attention and .note for muted notes */
+.highlight{
+  background:linear-gradient(90deg,#fff7ed,#ffedd5);
+  padding:6px 8px;border-radius:6px;border-left:4px solid #f97316;
+}
+.note{color:var(--muted);font-style:italic}
+
+/* ID selector: #unique */
+/* IDs are single-use and have higher specificity */
+#unique{background:#eef2ff;padding:8px;border-radius:6px;border:1px solid #e0e7ff}
+
+/* Attribute selector examples */
+/* Target links with a data-role attribute */
+a[data-role="external"]{color:#0ea5a4;text-decoration:underline}
+/* Target links that open in a new tab */
+a[target="_blank"]{background:#f1f5f9;padding:4px 6px;border-radius:4px}
+
+/* Combinator selectors */
+/* Child combinator: select direct <li> children of .parent */
+.parent > li{padding:6px 8px;background:#ffffff;border-radius:6px;margin-bottom:6px;border:1px solid #eef2f6}
+
+/* Adjacent sibling: select paragraph immediately following h4 */
+/* This styles only the paragraph directly after an h4 */
+h4 + p{background:#fffbea;padding:8px;border-left:3px solid #fde68a}
+
+/* General sibling: select any paragraph that follows an h4 */
+/* All p elements that are siblings after an h4 */
+h4 ~ p{color:#0f172a}
+
+/* Descendant selector: .box p selects p inside .box */
+.box p{padding:8px;background:#f8fafc;border-radius:6px;border:1px solid #eef2f6}
+
+/* Semantic header/footer spacing */
+.site-header h1{margin:0;font-size:1.4rem}
+.site-footer{border-top:1px solid #eef2f6;margin-top:22px}
+
+/* Accessibility and responsive tweaks */
+@media (max-width:640px){
+  .site-header,.content,.site-footer{padding:12px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none}
+}

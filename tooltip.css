@@ -1,0 +1,23 @@
+:root{--bg:#ffffff;--muted:#6b7280;--tooltip-bg:#111827;--tooltip-color:#ffffff}
+html,body{height:100%;margin:0;font-family:Segoe UI, Roboto, system-ui, Arial,sans-serif;background:#f8fafc;color:#0f172a}
+.center{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+h1{margin:0 0 18px;font-size:1.4rem}
+.examples{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap}
+.tooltip{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:6px 8px;border-radius:8px;background:var(--bg);cursor:pointer}
+.tooltip .trigger,.tooltip .icon-btn{font-size:1.15rem;background:transparent;border:none;padding:6px 8px}
+.tooltip:focus{outline:2px solid rgba(2,6,23,0.06);outline-offset:3px}
+
+/* Tooltip text - absolutely positioned above the element */
+.tooltip-text{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(6px);background:var(--tooltip-bg);color:var(--tooltip-color);padding:8px 10px;border-radius:6px;font-size:.9rem;white-space:nowrap;box-shadow:0 6px 18px rgba(2,6,23,0.18);opacity:0;pointer-events:none;transition:opacity .3s ease-in-out,transform .3s ease-in-out;z-index:50}
+
+/* small caret */
+.tooltip-text::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);width:8px;height:8px;background:var(--tooltip-bg);transform-origin:center;rotate:45deg;border-radius:2px}
+
+/* Show on hover and focus-within (keyboard) */
+.tooltip:hover .tooltip-text,.tooltip:focus .tooltip-text,.tooltip:focus-within .tooltip-text,.tooltip:active .tooltip-text{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.hint{margin-top:18px;color:var(--muted);font-size:0.95rem;text-align:center}
+
+@media (max-width:520px){
+  .examples{gap:16px}
+}

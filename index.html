@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Pseudo-class demo</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>Pseudo-class examples</h1>
+
+      <section class="examples">
+        <article class="card">
+          <div class="demo">
+            <a href="#" class="demo-link">Hover over me</a>
+          </div>
+          <div class="explain">
+            <h3>:hover</h3>
+            <p>Changes the link's background and color while the pointer is over it.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="demo">
+            <button class="demo-btn">Focus me (Tab)</button>
+          </div>
+          <div class="explain">
+            <h3>:focus</h3>
+            <p>Shows a visual outline/background when the element receives keyboard focus.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="demo">
+            <button class="demo-btn active-demo">Click (active)</button>
+          </div>
+          <div class="explain">
+            <h3>:active</h3>
+            <p>Momentary style when the button (or link) is pressed (mouse or keyboard).</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="demo">
+            <ul class="demo-list">
+              <li>Item 1</li>
+              <li>Item 2</li>
+              <li>Item 3</li>
+              <li>Item 4</li>
+            </ul>
+          </div>
+          <div class="explain">
+            <h3>:nth-child()</h3>
+            <p>Targets every even child to highlight alternating list items using <code>:nth-child(even)</code>.</p>
+          </div>
+        </article>
+      </section>
+
+      <footer class="note">
+        <p>Try: hover links, tab to button to see focus, click/press to see active state, and observe highlighted alternate list items.</p>
+      </footer>
+    </main>
+  </body>
+</html>

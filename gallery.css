@@ -1,0 +1,35 @@
+:root{
+  --bg:#ffffff;
+  --muted:#6b7280;
+  --shadow:0 8px 20px rgba(2,6,23,0.12);
+  --overlay:rgba(0,0,0,0.28);
+}
+html,body{height:100%;margin:0;font-family:Segoe UI, Roboto, system-ui, Arial, sans-serif;background:#f8fafc;color:#0f172a}
+.page{max-width:1100px;margin:36px auto;padding:20px}
+h1{margin:0 0 16px;font-size:1.5rem}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+
+figure{margin:0}
+.img-wrap{position:relative;overflow:hidden;border-radius:12px;box-shadow:var(--shadow)}
+.img-wrap img{display:block;width:100%;height:auto;transition:transform .28s ease,filter .28s ease}
+
+/* overlay using pseudo-element */
+.img-wrap::after{content:"";position:absolute;inset:0;background:var(--overlay);opacity:0;transition:opacity .28s ease;border-radius:inherit;pointer-events:none}
+
+/* hover effect: image scales and overlay darkens */
+figure:hover .img-wrap img, figure:focus-within .img-wrap img{transform:scale(1.1)}
+figure:hover .img-wrap::after, figure:focus-within .img-wrap::after{opacity:1}
+
+figcaption{margin-top:8px;color:var(--muted);font-size:0.95rem;text-align:left}
+
+.hint{margin-top:16px;color:var(--muted);font-size:0.9rem}
+
+/* Responsive: stack into one column below 700px */
+@media (max-width:700px){
+  .gallery{grid-template-columns:1fr}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .img-wrap img{transition:none}
+  .img-wrap::after{transition:none}
+}

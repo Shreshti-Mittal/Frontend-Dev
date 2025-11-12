@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Combined Effects Demo</title>
+    <link rel="stylesheet" href="combined.css">
+  </head>
+  <body>
+    <main class="container">
+      <h1>Combined: pseudo-classes + transitions + transforms</h1>
+
+      <section class="examples">
+        <article class="example">
+          <button class="c-btn primary">Primary</button>
+          <p class="desc">Button grows and darkens on <code>:hover</code>, shows focus outline and pressed <code>:active</code>.</p>
+        </article>
+
+        <article class="example">
+          <a href="#" class="c-link">Interactive Link</a>
+          <p class="desc">Link scales and gets a colored underline using <code>:hover</code> and <code>:focus</code>.</p>
+        </article>
+
+        <article class="example">
+          <div class="card-sample">
+            <img src="https://picsum.photos/seed/ce/320/200" alt="sample"/>
+            <div class="card-overlay">View</div>
+          </div>
+          <p class="desc">Card image zooms and overlay fades in on hover; subtle shadow increases.</p>
+        </article>
+
+        <article class="example">
+          <button class="c-btn outline">Outline</button>
+          <p class="desc">Outline button changes background & grows slightly on hover; disabled state demonstrated below.</p>
+          <button class="c-btn disabled" disabled>Disabled</button>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
